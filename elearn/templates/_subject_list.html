@@ -1,0 +1,19 @@
+{# Expects a variable called "subjects". #}
+{% if subjects %}
+<ul class="catalogue">
+  {% for s in subjects %}
+  <li>
+    <div>
+      <a class="catalogue-title" href="{{ url_for('subject_detail', subject_id=s.id) }}">{{ s.name }}</a>
+      {% if s.description %}<p>{{ s.description }}</p>{% endif %}
+    </div>
+    <div class="counts">
+      {{ s.topic_count }} topic{{ '' if s.topic_count == 1 else 's' }},
+      {{ s.material_count }} file{{ '' if s.material_count == 1 else 's' }}
+    </div>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="empty">No subjects yet.</p>
+{% endif %}

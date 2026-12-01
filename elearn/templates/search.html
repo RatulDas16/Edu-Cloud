@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Search{% endblock %}
+{% block content %}
+<h1>Search</h1>
+<form method="get" action="{{ url_for('search') }}" class="search">
+  <label for="q" class="sr-only">Search materials</label>
+  <input id="q" name="q" type="search" value="{{ q }}" placeholder="Search by title, topic or subject">
+  <button type="submit" class="btn">Search</button>
+</form>
+{% if q %}
+  <p class="muted">{{ materials|length }} result{{ '' if materials|length == 1 else 's' }} for "{{ q }}"</p>
+  {% set empty_message = 'Nothing matches that search. Try a shorter keyword.' %}
+  {% include "_materials.html" %}
+{% endif %}
+{% endblock %}

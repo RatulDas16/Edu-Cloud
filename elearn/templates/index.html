@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Welcome{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>Study materials, organised by subject and topic.</h1>
+  <p class="lead">Teachers upload notes, slides and worksheets once. Students find them by subject
+     and download them whenever they need, from anywhere with a browser.</p>
+  <p>
+    <a class="btn" href="{{ url_for('register') }}">Create account</a>
+    <a class="btn btn-ghost" href="{{ url_for('login') }}">Log in</a>
+  </p>
+</section>
+
+<section class="two-col">
+  <div>
+    <h2>For teachers</h2>
+    <p>Create subjects and topics, upload files, see how often each file is downloaded and remove
+       material you no longer want to share.</p>
+  </div>
+  <div>
+    <h2>For students</h2>
+    <p>Browse every subject, search by keyword and download files through secure links that expire
+       after five minutes.</p>
+  </div>
+</section>
+{% endblock %}

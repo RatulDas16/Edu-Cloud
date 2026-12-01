@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}{{ topic.name }}{% endblock %}
+{% block content %}
+<p class="crumbs">
+  <a href="{{ url_for('subjects') }}">Subjects</a> /
+  <a href="{{ url_for('subject_detail', subject_id=topic.subject_id) }}">{{ topic.subject_name }}</a> /
+  {{ topic.name }}
+</p>
+<h1>{{ topic.name }}</h1>
+{% set empty_message = 'No files in this topic yet.' %}
+{% include "_materials.html" %}
+{% endblock %}

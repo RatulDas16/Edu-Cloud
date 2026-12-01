@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}{{ subject.name }}{% endblock %}
+{% block content %}
+<p class="crumbs"><a href="{{ url_for('subjects') }}">Subjects</a> / {{ subject.name }}</p>
+<h1>{{ subject.name }}</h1>
+{% if subject.description %}<p class="lead">{{ subject.description }}</p>{% endif %}
+
+{% if topics %}
+<ul class="catalogue">
+  {% for t in topics %}
+  <li>
+    <div><a class="catalogue-title" href="{{ url_for('topic_detail', topic_id=t.id) }}">{{ t.name }}</a></div>
+    <div class="counts">{{ t.material_count }} file{{ '' if t.material_count == 1 else 's' }}</div>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="empty">This subject has no topics yet.</p>
+{% endif %}
+{% endblock %}

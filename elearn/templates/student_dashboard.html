@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}My library{% endblock %}
+{% block content %}
+<h1>Welcome, {{ g.user.name }}</h1>
+
+<form method="get" action="{{ url_for('search') }}" class="search">
+  <label for="q" class="sr-only">Search materials</label>
+  <input id="q" name="q" type="search" placeholder="Search by title, topic or subject">
+  <button type="submit" class="btn">Search</button>
+</form>
+
+<h2>Subjects</h2>
+{% include "_subject_list.html" %}
+
+<h2>Recently added</h2>
+{% set empty_message = 'Teachers have not uploaded anything yet. Check back soon.' %}
+{% include "_materials.html" %}
+{% endblock %}

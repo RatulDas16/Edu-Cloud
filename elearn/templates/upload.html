@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Upload material{% endblock %}
+{% block content %}
+<h1>Upload material</h1>
+
+{% if not topics %}
+  <p class="empty">There are no topics yet. <a href="{{ url_for('teacher_dashboard') }}">Create a subject and a topic</a> first.</p>
+{% else %}
+<form method="post" enctype="multipart/form-data" class="form narrow">
+  <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+
+  <label for="title">Title</label>
+  <input id="title" name="title" type="text" maxlength="150" required value="{{ form.get('title', '') }}">
+
+  <label for="description">Description (optional)</label>
+  <textarea id="description" name="description" rows="3" maxlength="500">{{ form.get('description', '') }}</textarea>
+
+  <label for="topic_id">Subject and topic</label>
+  <select id="topic_id" name="topic_id" required>
+    <option value="">Choose a topic</option>
+    {% for subject_name, items in topics|groupby('subject_name') %}
+      <optgroup label="{{ subject_name }}">
+        {% for t in items %}
+          <option value="{{ t.id }}" {{ 'selected' if form.get('topic_id') == t.id|string }}>{{ t.name }}</option>
+        {% endfor %}
+      </optgroup>
+    {% endfor %}
+  </select>
+
+  <label for="file">File (maximum 25 MB)</label>
+  <input id="file" name="file" type="file" required>
+  <p class="hint">Allowed types: {{ allowed }}</p>
+
+  <button type="submit" class="btn">Upload to cloud storage</button>
+</form>
+{% endif %}
+{% endblock %}

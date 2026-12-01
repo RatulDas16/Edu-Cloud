@@ -1,0 +1,50 @@
+{# Reusable table. Expects a variable called "materials". #}
+{% if materials %}
+<div class="table-wrap">
+<table class="table">
+  <thead>
+    <tr>
+      <th>Material</th>
+      <th>Subject / topic</th>
+      <th>Teacher</th>
+      <th>Size</th>
+      <th>Uploaded (UTC)</th>
+      <th>Downloads</th>
+      <th><span class="sr-only">Actions</span></th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for m in materials %}
+    <tr>
+      <td>
+        <strong>{{ m.title }}</strong>
+        {% if m.description %}<br><small>{{ m.description }}</small>{% endif %}
+        <br><small class="muted">{{ m.original_filename }}</small>
+      </td>
+      <td>
+        <a href="{{ url_for('subject_detail', subject_id=m.subject_id) }}">{{ m.subject_name }}</a><br>
+        <a href="{{ url_for('topic_detail', topic_id=m.topic_id) }}">{{ m.topic_name }}</a>
+      </td>
+      <td>{{ m.teacher_name }}</td>
+      <td>{{ m.size_bytes|filesize }}</td>
+      <td>{{ m.uploaded_at[:16] }}</td>
+      <td>{{ m.download_count }}</td>
+      <td class="actions">
+        <a class="btn btn-small" href="{{ url_for('download', material_id=m.id) }}">Download</a>
+        {% if g.user.role == 'teacher' and g.user.id == m.uploaded_by %}
+        <form method="post" class="inline"
+              action="{{ url_for('delete_material', material_id=m.id) }}"
+              onsubmit="return confirm('Delete this file permanently?');">
+          <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+          <button type="submit" class="btn btn-small btn-danger">Delete</button>
+        </form>
+        {% endif %}
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<p class="empty">{{ empty_message or 'No materials here yet.' }}</p>
+{% endif %}

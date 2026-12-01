@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Teacher dashboard{% endblock %}
+{% block content %}
+<h1>Teacher dashboard</h1>
+
+<dl class="stats">
+  <div><dt>Files you shared</dt><dd>{{ stats.files }}</dd></div>
+  <div><dt>Total downloads</dt><dd>{{ stats.downloads }}</dd></div>
+  <div><dt>Storage used</dt><dd>{{ stats.total_bytes|filesize }}</dd></div>
+</dl>
+
+<p><a class="btn" href="{{ url_for('upload') }}">Upload material</a></p>
+
+<h2>Organise your subjects</h2>
+<div class="two-col">
+  <form method="post" action="{{ url_for('create_subject') }}" class="form">
+    <h3>New subject</h3>
+    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+    <label for="subject_name">Subject name</label>
+    <input id="subject_name" name="name" type="text" maxlength="100" required>
+    <label for="subject_desc">Short description (optional)</label>
+    <input id="subject_desc" name="description" type="text" maxlength="300">
+    <button type="submit" class="btn">Create subject</button>
+  </form>
+
+  <form method="post" action="{{ url_for('create_topic') }}" class="form">
+    <h3>New topic</h3>
+    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+    <label for="topic_subject">Subject</label>
+    <select id="topic_subject" name="subject_id" required>
+      <option value="">Choose a subject</option>
+      {% for s in subjects %}<option value="{{ s.id }}">{{ s.name }}</option>{% endfor %}
+    </select>
+    <label for="topic_name">Topic name</label>
+    <input id="topic_name" name="name" type="text" maxlength="100" required>
+    <button type="submit" class="btn">Add topic</button>
+  </form>
+</div>
+
+<h2>Your uploads</h2>
+{% set empty_message = 'You have not uploaded anything yet.' %}
+{% include "_materials.html" %}
+{% endblock %}
